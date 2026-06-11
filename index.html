@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanto 38-0</title>
+    <style>
+      :root {
+        --ink: #172033;
+        --muted: #65718a;
+        --line: #d9e0ec;
+        --paper: #fbfcff;
+        --panel: #ffffff;
+        --red: #df3b38;
+        --blue: #2f6fd6;
+        --yellow: #f1bd25;
+        --green: #23a36f;
+        --shadow: 0 18px 45px rgba(22, 32, 51, 0.13);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.82),
+            rgba(241, 246, 255, 0.94)
+          ),
+          radial-gradient(
+            circle at top left,
+            rgba(223, 59, 56, 0.2),
+            transparent 32rem
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(47, 111, 214, 0.18),
+            transparent 30rem
+          ),
+          #edf2fb;
+        color: var(--ink);
+      }
+
+      button,
+      select {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+      }
+
+      .app {
+        width: min(1240px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 22px 0 34px;
+      }
+
+      .topbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .mark {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: linear-gradient(#df3b38 0 46%, #172033 46% 54%, #ffffff 54%),
+          #ffffff;
+        box-shadow: 0 8px 20px rgba(23, 32, 51, 0.18);
+      }
+
+      .mark::after {
+        width: 15px;
+        height: 15px;
+        content: "";
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: #fff;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 4.8rem);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        max-width: 58rem;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .mode-switch {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+
+      .btn {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 8px;
+        padding: 0 15px;
+        background: var(--ink);
+        color: white;
+        cursor: pointer;
+        font-weight: 800;
+        transition: transform 0.18s ease, box-shadow 0.18s ease,
+          background 0.18s ease;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 22px rgba(23, 32, 51, 0.18);
+      }
+
+      .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.48;
+      }
+
+      .btn.primary {
+        background: var(--red);
+      }
+
+      .btn.blue {
+        background: var(--blue);
+      }
+
+      .btn.light {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .btn.small {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 0.9rem;
+      }
+
+      .hud {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .metric,
+      .control {
+        min-height: 76px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.86);
+        padding: 12px;
+        box-shadow: 0 8px 25px rgba(23, 32, 51, 0.06);
+      }
+
+      .metric span,
+      .control label {
+        display: block;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 6px;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        line-height: 1;
+      }
+
+      .control select {
+        width: 100%;
+        margin-top: 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        padding: 9px 10px;
+        font-weight: 800;
+      }
+
+      .screen {
+        display: none;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .stage,
+      .side-panel,
+      .result-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow);
+      }
+
+      .stage {
+        min-height: 575px;
+        padding: 18px;
+      }
+
+      .side-panel {
+        padding: 16px;
+      }
+
+      .section-title {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .section-title h2 {
+        font-size: clamp(1.25rem, 2.5vw, 2rem);
+      }
+
+      .section-title p {
+        max-width: 44rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .loader {
+        display: grid;
+        min-height: 430px;
+        place-items: center;
+        text-align: center;
+      }
+
+      .loader-box {
+        width: min(520px, 100%);
+      }
+
+      .progress {
+        height: 12px;
+        margin-top: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #e8edf6;
+      }
+
+      .progress > div {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--red),
+          var(--yellow),
+          var(--blue)
+        );
+        transition: width 0.2s ease;
+      }
+
+      .draft-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .pokemon-card {
+        display: grid;
+        min-height: 332px;
+        grid-template-rows: auto 148px auto 1fr auto;
+        gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.94),
+            rgba(246, 249, 255, 0.96)
+          ),
+          #fff;
+        padding: 12px;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.18s ease, border-color 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      .pokemon-card:hover {
+        border-color: var(--blue);
+        box-shadow: 0 14px 28px rgba(47, 111, 214, 0.16);
+        transform: translateY(-3px);
+      }
+
+      .pokemon-card.selected {
+        border-color: var(--green);
+        background: #f2fff8;
+      }
+
+      .card-head {
+        display: flex;
+        gap: 8px;
+        align-items: start;
+        justify-content: space-between;
+      }
+
+      .dex-no {
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 900;
+      }
+
+      .pokemon-card h3 {
+        margin-top: 2px;
+        font-size: 1.08rem;
+      }
+
+      .tier {
+        border-radius: 999px;
+        background: #e9eef8;
+        color: var(--ink);
+        padding: 5px 8px;
+        font-size: 0.72rem;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .art {
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: linear-gradient(
+            135deg,
+            rgba(47, 111, 214, 0.1),
+            rgba(241, 189, 37, 0.12)
+          ),
+          #f5f8ff;
+      }
+
+      .art img {
+        width: min(138px, 82%);
+        height: 138px;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 10px rgba(23, 32, 51, 0.16));
+      }
+
+      .types,
+      .moves {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .type {
+        border-radius: 999px;
+        padding: 4px 8px;
+        color: white;
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.22);
+      }
+
+      .move {
+        border-radius: 6px;
+        background: #edf2fb;
+        color: var(--ink);
+        padding: 4px 7px;
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+
+      .stat-list {
+        display: grid;
+        gap: 5px;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: 38px 1fr 32px;
+        gap: 7px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.74rem;
+        font-weight: 800;
+      }
+
+      .stat-row i {
+        height: 7px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #dfe6f2;
+      }
+
+      .stat-row b {
+        display: block;
+        width: 0%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--blue), var(--green));
+      }
+
+      .team-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .team-slot {
+        display: grid;
+        grid-template-columns: 54px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        min-height: 66px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 8px;
+      }
+
+      .team-slot img {
+        width: 54px;
+        height: 54px;
+        object-fit: contain;
+      }
+
+      .team-slot.empty {
+        color: var(--muted);
+        border-style: dashed;
+        background: rgba(255, 255, 255, 0.58);
+      }
+
+      .team-slot strong {
+        display: block;
+      }
+
+      .team-slot span {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .team-score {
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        padding: 6px 9px;
+        font-size: 0.78rem;
+        font-weight: 900;
+      }
+
+      .coverage {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .battlefield {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 86px minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+        min-height: 330px;
+        margin-bottom: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.2),
+            rgba(255, 255, 255, 0.82)
+          ),
+          radial-gradient(
+            ellipse at 24% 76%,
+            rgba(35, 163, 111, 0.28),
+            transparent 16rem
+          ),
+          radial-gradient(
+            ellipse at 76% 26%,
+            rgba(223, 59, 56, 0.2),
+            transparent 15rem
+          ),
+          linear-gradient(160deg, #dcecff 0 48%, #caead0 48% 100%);
+        padding: 18px;
+      }
+
+      .battlefield::before {
+        position: absolute;
+        inset: auto 9% 14% 9%;
+        height: 72px;
+        content: "";
+        border-radius: 50%;
+        background: rgba(23, 32, 51, 0.08);
+        filter: blur(2px);
+      }
+
+      .fighter-card {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 10px;
+        min-height: 270px;
+        border: 1px solid rgba(255, 255, 255, 0.76);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
+        padding: 12px;
+        box-shadow: 0 18px 35px rgba(23, 32, 51, 0.12);
+        backdrop-filter: blur(8px);
+      }
+
+      .fighter-card.enemy {
+        align-self: start;
+      }
+
+      .fighter-card.player {
+        align-self: end;
+      }
+
+      .fighter-meta {
+        display: flex;
+        gap: 8px;
+        align-items: start;
+        justify-content: space-between;
+      }
+
+      .fighter-meta span {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .fighter-meta strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 1.05rem;
+      }
+
+      .hp-wrap {
+        display: grid;
+        gap: 5px;
+      }
+
+      .hp-label {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 900;
+      }
+
+      .hp-bar {
+        height: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(23, 32, 51, 0.16);
+        border-radius: 999px;
+        background: #e8edf6;
+      }
+
+      .hp-fill {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--green), #9bdc49);
+        transition: width 0.32s ease, background 0.32s ease;
+      }
+
+      .hp-fill.warn {
+        background: linear-gradient(90deg, var(--yellow), #f7d86d);
+      }
+
+      .hp-fill.danger {
+        background: linear-gradient(90deg, var(--red), #ff8d78);
+      }
+
+      .fighter-sprite {
+        display: grid;
+        min-height: 138px;
+        place-items: center;
+      }
+
+      .fighter-sprite img {
+        width: min(172px, 72%);
+        height: 172px;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 13px rgba(23, 32, 51, 0.24));
+        transition: transform 0.18s ease, opacity 0.2s ease, filter 0.18s ease;
+      }
+
+      .fighter-card.player .fighter-sprite img {
+        transform: scaleX(-1);
+      }
+
+      .fighter-card.attack .fighter-sprite img {
+        transform: translateX(18px) scale(1.08);
+      }
+
+      .fighter-card.player.attack .fighter-sprite img {
+        transform: translateX(-18px) scaleX(-1) scale(1.08);
+      }
+
+      .fighter-card.hit .fighter-sprite img {
+        filter: drop-shadow(0 18px 13px rgba(223, 59, 56, 0.36)) saturate(1.6);
+        transform: translateX(-10px) rotate(-3deg);
+      }
+
+      .fighter-card.player.hit .fighter-sprite img {
+        transform: translateX(10px) scaleX(-1) rotate(3deg);
+      }
+
+      .fighter-card.fainted .fighter-sprite img {
+        opacity: 0.28;
+        transform: translateY(18px) scale(0.86);
+      }
+
+      .battle-center {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 10px;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .versus {
+        display: grid;
+        width: 62px;
+        height: 62px;
+        place-items: center;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: #fff;
+        color: var(--red);
+        font-size: 1rem;
+        font-weight: 1000;
+        box-shadow: 0 12px 25px rgba(23, 32, 51, 0.16);
+      }
+
+      .battle-message {
+        width: min(360px, 100%);
+        min-height: 74px;
+        border: 1px solid rgba(23, 32, 51, 0.14);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.82);
+        padding: 10px;
+        color: var(--ink);
+        font-weight: 850;
+        line-height: 1.32;
+        box-shadow: 0 10px 25px rgba(23, 32, 51, 0.1);
+      }
+
+      .damage-pop {
+        min-height: 26px;
+        color: var(--red);
+        font-size: 1.2rem;
+        font-weight: 1000;
+      }
+
+      .arena {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .lineup {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 12px;
+      }
+
+      .lineup h3 {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 1rem;
+      }
+
+      .mini-team {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .mini-mon {
+        min-height: 92px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f8faff;
+        padding: 7px;
+        text-align: center;
+      }
+
+      .mini-mon img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+
+      .mini-mon strong {
+        display: block;
+        overflow: hidden;
+        font-size: 0.75rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .battle-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .log {
+        display: grid;
+        gap: 8px;
+        max-height: 315px;
+        overflow: auto;
+        border: 1px solid #202b3e;
+        border-radius: 8px;
+        background: #101827;
+        padding: 12px;
+        color: #d8f3dc;
+        font-family: "Cascadia Mono", Consolas, monospace;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
+      .log-entry {
+        border-left: 3px solid rgba(216, 243, 220, 0.28);
+        padding-left: 9px;
+      }
+
+      .log-entry.good {
+        border-color: var(--green);
+        color: #b8f6d3;
+      }
+
+      .log-entry.bad {
+        border-color: var(--red);
+        color: #ffd2d0;
+      }
+
+      .log-entry.info {
+        border-color: var(--yellow);
+        color: #ffe9a6;
+      }
+
+      .result-panel {
+        margin-top: 18px;
+        padding: 18px;
+      }
+
+      .result-panel h2 {
+        margin-bottom: 8px;
+      }
+
+      .online-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .online-form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .field input {
+        width: 100%;
+        min-height: 43px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        padding: 0 12px;
+        font: inherit;
+        font-weight: 800;
+      }
+
+      .room-code {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border: 2px dashed var(--blue);
+        border-radius: 8px;
+        background: #f5f8ff;
+        color: var(--blue);
+        padding: 0 16px;
+        font-size: 1.55rem;
+        font-weight: 1000;
+        letter-spacing: 0.08em;
+      }
+
+      .online-status {
+        display: grid;
+        gap: 10px;
+      }
+
+      .status-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 10px;
+        font-weight: 800;
+      }
+
+      .status-line span {
+        color: var(--muted);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .type.Normal {
+        background: #8a8f9b;
+      }
+
+      .type.Fire {
+        background: #f06d38;
+      }
+
+      .type.Water {
+        background: #3d83df;
+      }
+
+      .type.Electric {
+        background: #dca915;
+      }
+
+      .type.Grass {
+        background: #48a84f;
+      }
+
+      .type.Ice {
+        background: #55aeb6;
+      }
+
+      .type.Fighting {
+        background: #b74435;
+      }
+
+      .type.Poison {
+        background: #8e4bb4;
+      }
+
+      .type.Ground {
+        background: #b77d34;
+      }
+
+      .type.Flying {
+        background: #6e8fd8;
+      }
+
+      .type.Psychic {
+        background: #d85685;
+      }
+
+      .type.Bug {
+        background: #7fa236;
+      }
+
+      .type.Rock {
+        background: #8f7b4a;
+      }
+
+      .type.Ghost {
+        background: #5d558c;
+      }
+
+      .type.Dragon {
+        background: #5864c8;
+      }
+
+      @media (max-width: 980px) {
+        .topbar,
+        .layout,
+        .online-grid,
+        .battlefield,
+        .arena {
+          grid-template-columns: 1fr;
+        }
+
+        .battle-center {
+          order: 2;
+        }
+
+        .fighter-card.enemy {
+          order: 1;
+        }
+
+        .fighter-card.player {
+          order: 3;
+        }
+
+        .actions {
+          justify-content: flex-start;
+        }
+
+        .hud {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .draft-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .app {
+          width: min(100% - 20px, 1240px);
+          padding-top: 14px;
+        }
+
+        .brand {
+          align-items: start;
+        }
+
+        .mark {
+          width: 44px;
+          height: 44px;
+          border-width: 2px;
+        }
+
+        .hud,
+        .draft-grid,
+        .mini-team {
+          grid-template-columns: 1fr;
+        }
+
+        .pokemon-card {
+          min-height: 0;
+        }
+
+        .team-slot {
+          grid-template-columns: 48px 1fr;
+        }
+
+        .team-score {
+          grid-column: 2;
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <h1>Kanto 38-0</h1>
+            <p class="subtitle">
+              Monte um time de 6 Pokemon da primeira geracao, enfrente 38
+              treinadores e tente fechar uma temporada perfeita.
+            </p>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="mode-switch" aria-label="Modo de jogo">
+            <button class="btn primary small" id="soloModeBtn" type="button">
+              Solo
+            </button>
+            <button class="btn light small" id="onlineModeBtn" type="button">
+              Online
+            </button>
+          </div>
+          <button class="btn light" id="newGameBtn" type="button">
+            Novo jogo
+          </button>
+          <button class="btn blue" id="shareBtn" type="button" disabled>
+            Compartilhar
+          </button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="Placar">
+        <div class="metric">
+          <span>Campanha</span>
+          <strong id="recordText">0-0</strong>
+        </div>
+        <div class="metric">
+          <span>Batalha</span>
+          <strong id="matchText">0/38</strong>
+        </div>
+        <div class="metric">
+          <span>Draft</span>
+          <strong id="draftText">0/6</strong>
+        </div>
+        <div class="metric">
+          <span>Melhor</span>
+          <strong id="bestText">0</strong>
+        </div>
+        <div class="control">
+          <label for="difficultySelect">Modo</label>
+          <select id="difficultySelect">
+            <option value="normal">Normal</option>
+            <option value="hard">Hardcore</option>
+            <option value="chaos">Caos</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="loadingScreen" class="screen active">
+        <div class="stage loader">
+          <div class="loader-box">
+            <h2>Carregando Kanto</h2>
+            <p class="subtitle" id="loadingText">
+              Buscando os 151 Pokemon da primeira geracao.
+            </p>
+            <div class="progress" aria-label="Progresso">
+              <div id="loadProgress"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="onlineScreen" class="screen">
+        <div class="online-grid">
+          <div class="stage">
+            <div class="section-title">
+              <div>
+                <h2>Modo online</h2>
+                <p>
+                  Crie uma sala, convide outro treinador pelo codigo e deixe
+                  espectadores acompanharem a batalha.
+                </p>
+              </div>
+            </div>
+
+            <div class="online-form">
+              <div class="field">
+                <label for="trainerNameInput">Seu nome</label>
+                <input
+                  id="trainerNameInput"
+                  maxlength="24"
+                  placeholder="Treinador"
+                />
+              </div>
+              <div class="field">
+                <label for="roomCodeInput">Codigo da sala</label>
+                <input
+                  id="roomCodeInput"
+                  maxlength="6"
+                  placeholder="EX: A1B2C3"
+                />
+              </div>
+              <div class="battle-controls">
+                <button class="btn primary" id="createRoomBtn" type="button">
+                  Criar sala
+                </button>
+                <button class="btn blue" id="joinRoomBtn" type="button">
+                  Entrar como jogador
+                </button>
+                <button class="btn light" id="spectateRoomBtn" type="button">
+                  Assistir sala
+                </button>
+              </div>
+              <p class="subtitle" id="onlineHelp">
+                O online funciona pelo servidor local do projeto. Abra o mesmo
+                link em outra aba ou computador da rede usando o endereco do
+                servidor.
+              </p>
+            </div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="section-title">
+              <h2>Sala</h2>
+              <span class="room-code" id="roomCodeBadge">------</span>
+            </div>
+            <div class="online-status" id="roomStatus">
+              <div class="status-line">
+                <strong>Status</strong><span>fora de sala</span>
+              </div>
+              <div class="status-line">
+                <strong>Jogador 1</strong><span>aguardando</span>
+              </div>
+              <div class="status-line">
+                <strong>Jogador 2</strong><span>aguardando</span>
+              </div>
+              <div class="status-line">
+                <strong>Espectadores</strong><span>0</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="draftScreen" class="screen">
+        <div class="layout">
+          <div class="stage">
+            <div class="section-title">
+              <div>
+                <h2 id="draftTitle">Escolha do draft</h2>
+                <p id="draftHint">
+                  Escolha 1 entre 4 opcoes. Pense em cobertura de tipos,
+                  velocidade e resistencia.
+                </p>
+              </div>
+              <button class="btn light small" id="rerollBtn" type="button">
+                Reroll 2
+              </button>
+            </div>
+            <div class="draft-grid" id="draftOptions"></div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="section-title">
+              <h2>Seu time</h2>
+              <p id="teamPower">0 pontos</p>
+            </div>
+            <div class="team-list" id="teamList"></div>
+            <div class="coverage" id="coverageList"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="battleScreen" class="screen">
+        <div class="stage">
+          <div class="section-title">
+            <div>
+              <h2 id="seasonTitle">Temporada de Kanto</h2>
+              <p id="seasonHint">
+                Seu draft esta fechado. Agora cada batalha decide se o sonho do
+                38-0 continua vivo.
+              </p>
+            </div>
+          </div>
+
+          <div class="battlefield" aria-label="Arena da batalha">
+            <article class="fighter-card player" id="playerFighterCard">
+              <div class="fighter-meta">
+                <div>
+                  <span>Seu ativo</span>
+                  <strong id="playerFighterName">Aguardando</strong>
+                </div>
+                <div class="types" id="playerFighterTypes"></div>
+              </div>
+              <div class="fighter-sprite">
+                <img id="playerFighterSprite" alt="" />
+              </div>
+              <div class="hp-wrap">
+                <div class="hp-label">
+                  <span>HP</span>
+                  <span id="playerHpText">0/0</span>
+                </div>
+                <div class="hp-bar">
+                  <div class="hp-fill" id="playerHpFill"></div>
+                </div>
+              </div>
+            </article>
+
+            <div class="battle-center">
+              <div class="versus">VS</div>
+              <div class="damage-pop" id="damagePop"></div>
+              <div class="battle-message" id="battleMessage">
+                Feche o draft para entrar na arena.
+              </div>
+            </div>
+
+            <article class="fighter-card enemy" id="enemyFighterCard">
+              <div class="fighter-meta">
+                <div>
+                  <span>Rival ativo</span>
+                  <strong id="enemyFighterName">Aguardando</strong>
+                </div>
+                <div class="types" id="enemyFighterTypes"></div>
+              </div>
+              <div class="fighter-sprite">
+                <img id="enemyFighterSprite" alt="" />
+              </div>
+              <div class="hp-wrap">
+                <div class="hp-label">
+                  <span>HP</span>
+                  <span id="enemyHpText">0/0</span>
+                </div>
+                <div class="hp-bar">
+                  <div class="hp-fill" id="enemyHpFill"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="arena">
+            <div class="lineup">
+              <h3><span>Seu time</span><span id="playerPowerText"></span></h3>
+              <div class="mini-team" id="playerLineup"></div>
+            </div>
+            <div class="lineup">
+              <h3>
+                <span id="enemyName">Proximo rival</span
+                ><span id="enemyPowerText"></span>
+              </h3>
+              <div class="mini-team" id="enemyLineup"></div>
+            </div>
+          </div>
+
+          <div class="battle-controls">
+            <button class="btn primary" id="simulateBtn" type="button">
+              Assistir batalha
+            </button>
+            <button class="btn blue" id="autoSeasonBtn" type="button">
+              Temporada rapida
+            </button>
+            <button class="btn light" id="backToDraftBtn" type="button">
+              Refazer draft
+            </button>
+          </div>
+
+          <div class="log" id="battleLog" aria-live="polite"></div>
+        </div>
+
+        <div class="result-panel hidden" id="resultPanel">
+          <h2 id="resultTitle"></h2>
+          <p class="subtitle" id="resultText"></p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const MAX_TEAM = 6;
+      const MAX_MATCHES = 38;
+      const POKEAPI = "https://pokeapi.co/api/v2/pokemon/";
+      const ART_URL =
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+      const SPRITE_URL =
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
+
+      const typeLabels = {
+        Normal: "Normal",
+        Fire: "Fogo",
+        Water: "Agua",
+        Electric: "Eletrico",
+        Grass: "Grama",
+        Ice: "Gelo",
+        Fighting: "Lutador",
+        Poison: "Veneno",
+        Ground: "Terra",
+        Flying: "Voador",
+        Psychic: "Psiquico",
+        Bug: "Inseto",
+        Rock: "Pedra",
+        Ghost: "Fantasma",
+        Dragon: "Dragao",
+      };
+
+      const gen1TypeOverrides = {
+        35: ["Normal"],
+        36: ["Normal"],
+        39: ["Normal"],
+        40: ["Normal"],
+        81: ["Electric"],
+        82: ["Electric"],
+        122: ["Psychic"],
+      };
+
+      const statLabels = {
+        hp: "HP",
+        attack: "ATK",
+        defense: "DEF",
+        specialAttack: "SPA",
+        specialDefense: "SPD",
+        speed: "VEL",
+      };
+
+      const typeChart = {
+        Normal: { Rock: 0.5, Ghost: 0 },
+        Fire: {
+          Fire: 0.5,
+          Water: 0.5,
+          Grass: 2,
+          Ice: 2,
+          Bug: 2,
+          Rock: 0.5,
+          Dragon: 0.5,
+        },
+        Water: {
+          Fire: 2,
+          Water: 0.5,
+          Grass: 0.5,
+          Ground: 2,
+          Rock: 2,
+          Dragon: 0.5,
+        },
+        Electric: {
+          Water: 2,
+          Electric: 0.5,
+          Grass: 0.5,
+          Ground: 0,
+          Flying: 2,
+          Dragon: 0.5,
+        },
+        Grass: {
+          Fire: 0.5,
+          Water: 2,
+          Grass: 0.5,
+          Poison: 0.5,
+          Ground: 2,
+          Flying: 0.5,
+          Bug: 0.5,
+          Rock: 2,
+          Dragon: 0.5,
+        },
+        Ice: {
+          Water: 0.5,
+          Grass: 2,
+          Ice: 0.5,
+          Ground: 2,
+          Flying: 2,
+          Dragon: 2,
+        },
+        Fighting: {
+          Normal: 2,
+          Ice: 2,
+          Poison: 0.5,
+          Flying: 0.5,
+          Psychic: 0.5,
+          Bug: 0.5,
+          Rock: 2,
+          Ghost: 0,
+        },
+        Poison: {
+          Grass: 2,
+          Poison: 0.5,
+          Ground: 0.5,
+          Bug: 2,
+          Rock: 0.5,
+          Ghost: 0.5,
+        },
+        Ground: {
+          Fire: 2,
+          Electric: 2,
+          Grass: 0.5,
+          Poison: 2,
+          Flying: 0,
+          Bug: 0.5,
+          Rock: 2,
+        },
+        Flying: { Electric: 0.5, Grass: 2, Fighting: 2, Bug: 2, Rock: 0.5 },
+        Psychic: { Fighting: 2, Poison: 2, Psychic: 0.5 },
+        Bug: {
+          Fire: 0.5,
+          Grass: 2,
+          Fighting: 0.5,
+          Poison: 2,
+          Flying: 0.5,
+          Psychic: 2,
+          Ghost: 0.5,
+        },
+        Rock: {
+          Fire: 2,
+          Ice: 2,
+          Fighting: 0.5,
+          Ground: 0.5,
+          Flying: 2,
+          Bug: 2,
+        },
+        Ghost: { Normal: 0, Psychic: 2, Ghost: 2 },
+        Dragon: { Dragon: 2 },
+      };
+
+      const moveBook = {
+        Normal: [
+          {
+            name: "Body Slam",
+            power: 85,
+            category: "physical",
+            effect: "paralyze",
+            chance: 0.18,
+          },
+          { name: "Hyper Beam", power: 120, category: "physical" },
+          {
+            name: "Quick Attack",
+            power: 55,
+            category: "physical",
+            priority: 1,
+          },
+        ],
+        Fire: [
+          {
+            name: "Flamethrower",
+            power: 90,
+            category: "special",
+            effect: "burn",
+            chance: 0.16,
+          },
+          {
+            name: "Fire Blast",
+            power: 110,
+            category: "special",
+            effect: "burn",
+            chance: 0.22,
+          },
+        ],
+        Water: [
+          { name: "Surf", power: 90, category: "special" },
+          { name: "Hydro Pump", power: 112, category: "special" },
+        ],
+        Electric: [
+          {
+            name: "Thunderbolt",
+            power: 90,
+            category: "special",
+            effect: "paralyze",
+            chance: 0.18,
+          },
+          {
+            name: "Thunder Wave",
+            power: 35,
+            category: "special",
+            effect: "paralyze",
+            chance: 0.55,
+          },
+        ],
+        Grass: [
+          { name: "Razor Leaf", power: 88, category: "special" },
+          { name: "Solar Beam", power: 118, category: "special" },
+          {
+            name: "Sleep Powder",
+            power: 35,
+            category: "special",
+            effect: "sleep",
+            chance: 0.36,
+          },
+        ],
+        Ice: [
+          {
+            name: "Ice Beam",
+            power: 90,
+            category: "special",
+            effect: "freeze",
+            chance: 0.12,
+          },
+          {
+            name: "Blizzard",
+            power: 112,
+            category: "special",
+            effect: "freeze",
+            chance: 0.16,
+          },
+        ],
+        Fighting: [
+          { name: "Submission", power: 85, category: "physical" },
+          { name: "High Jump Kick", power: 100, category: "physical" },
+        ],
+        Poison: [
+          {
+            name: "Sludge",
+            power: 75,
+            category: "physical",
+            effect: "poison",
+            chance: 0.24,
+          },
+          {
+            name: "Toxic",
+            power: 35,
+            category: "special",
+            effect: "poison",
+            chance: 0.6,
+          },
+        ],
+        Ground: [
+          { name: "Earthquake", power: 100, category: "physical" },
+          { name: "Dig", power: 80, category: "physical" },
+        ],
+        Flying: [
+          { name: "Drill Peck", power: 80, category: "physical" },
+          { name: "Sky Attack", power: 115, category: "physical" },
+        ],
+        Psychic: [
+          { name: "Psychic", power: 90, category: "special" },
+          {
+            name: "Psybeam",
+            power: 70,
+            category: "special",
+            effect: "confuse",
+            chance: 0.16,
+          },
+        ],
+        Bug: [
+          {
+            name: "Twineedle",
+            power: 70,
+            category: "physical",
+            effect: "poison",
+            chance: 0.18,
+          },
+          { name: "Pin Missile", power: 82, category: "physical" },
+        ],
+        Rock: [
+          { name: "Rock Slide", power: 85, category: "physical" },
+          { name: "Rock Throw", power: 65, category: "physical" },
+        ],
+        Ghost: [
+          { name: "Night Shade", power: 82, category: "special" },
+          {
+            name: "Lick",
+            power: 50,
+            category: "physical",
+            effect: "paralyze",
+            chance: 0.22,
+          },
+        ],
+        Dragon: [
+          { name: "Dragon Rage", power: 86, category: "special" },
+          { name: "Wrap", power: 58, category: "physical" },
+        ],
+      };
+
+      const trainerNames = [
+        "Rota 1",
+        "Floresta de Viridian",
+        "Brock",
+        "Ponte Nugget",
+        "Misty",
+        "S.S. Anne",
+        "Lt. Surge",
+        "Tunel Rock",
+        "Erika",
+        "Torre Pokemon",
+        "Koga",
+        "Safari Zone",
+        "Sabrina",
+        "Blaine",
+        "Giovanni",
+        "Rival Azul",
+        "Lorelei",
+        "Bruno",
+        "Agatha",
+        "Lance",
+        "Campeao",
+        "Ilhas Seafoam",
+        "Usina Abandonada",
+        "Mansao Pokemon",
+        "Caverna Diglett",
+        "Rota 17",
+        "Celadon Dojo",
+        "Silph Co.",
+        "Victory Road",
+        "Viridian Final",
+        "Elite Rematch",
+        "Kanto Cup",
+        "Master Ball Cup",
+        "Professor Oak",
+        "Rival Final",
+        "Mewtwo Cave",
+        "Hall da Fama",
+        "Desafio 38",
+      ];
+
+      const fallbackPokemon = [
+        [1, "Bulbasaur", ["Grass", "Poison"], [45, 49, 49, 65, 65, 45]],
+        [6, "Charizard", ["Fire", "Flying"], [78, 84, 78, 109, 85, 100]],
+        [9, "Blastoise", ["Water"], [79, 83, 100, 85, 105, 78]],
+        [25, "Pikachu", ["Electric"], [35, 55, 40, 50, 50, 90]],
+        [34, "Nidoking", ["Poison", "Ground"], [81, 102, 77, 85, 75, 85]],
+        [59, "Arcanine", ["Fire"], [90, 110, 80, 100, 80, 95]],
+        [65, "Alakazam", ["Psychic"], [55, 50, 45, 135, 95, 120]],
+        [68, "Machamp", ["Fighting"], [90, 130, 80, 65, 85, 55]],
+        [94, "Gengar", ["Ghost", "Poison"], [60, 65, 60, 130, 75, 110]],
+        [130, "Gyarados", ["Water", "Flying"], [95, 125, 79, 60, 100, 81]],
+        [131, "Lapras", ["Water", "Ice"], [130, 85, 80, 85, 95, 60]],
+        [143, "Snorlax", ["Normal"], [160, 110, 65, 65, 110, 30]],
+        [149, "Dragonite", ["Dragon", "Flying"], [91, 134, 95, 100, 100, 80]],
+        [150, "Mewtwo", ["Psychic"], [106, 110, 90, 154, 90, 130]],
+        [151, "Mew", ["Psychic"], [100, 100, 100, 100, 100, 100]],
+      ].map((item) => buildPokemonFromRaw(item[0], item[1], item[2], item[3]));
+
+      const state = {
+        mode: "solo",
+        pokedex: [],
+        draftOptions: [],
+        playerTeam: [],
+        enemyTeam: [],
+        wins: 0,
+        losses: 0,
+        match: 0,
+        rerolls: 2,
+        finished: false,
+        autoRunning: false,
+        battleAnimating: false,
+        online: {
+          room: null,
+          clientId: "",
+          role: "",
+          eventSource: null,
+          battlePlayedAt: 0,
+        },
+      };
+
+      const el = {
+        loadingScreen: document.querySelector("#loadingScreen"),
+        onlineScreen: document.querySelector("#onlineScreen"),
+        draftScreen: document.querySelector("#draftScreen"),
+        battleScreen: document.querySelector("#battleScreen"),
+        loadingText: document.querySelector("#loadingText"),
+        loadProgress: document.querySelector("#loadProgress"),
+        recordText: document.querySelector("#recordText"),
+        matchText: document.querySelector("#matchText"),
+        draftText: document.querySelector("#draftText"),
+        bestText: document.querySelector("#bestText"),
+        difficultySelect: document.querySelector("#difficultySelect"),
+        draftTitle: document.querySelector("#draftTitle"),
+        draftOptions: document.querySelector("#draftOptions"),
+        rerollBtn: document.querySelector("#rerollBtn"),
+        teamList: document.querySelector("#teamList"),
+        teamPower: document.querySelector("#teamPower"),
+        coverageList: document.querySelector("#coverageList"),
+        playerLineup: document.querySelector("#playerLineup"),
+        enemyLineup: document.querySelector("#enemyLineup"),
+        playerFighterCard: document.querySelector("#playerFighterCard"),
+        enemyFighterCard: document.querySelector("#enemyFighterCard"),
+        playerFighterName: document.querySelector("#playerFighterName"),
+        enemyFighterName: document.querySelector("#enemyFighterName"),
+        playerFighterTypes: document.querySelector("#playerFighterTypes"),
+        enemyFighterTypes: document.querySelector("#enemyFighterTypes"),
+        playerFighterSprite: document.querySelector("#playerFighterSprite"),
+        enemyFighterSprite: document.querySelector("#enemyFighterSprite"),
+        playerHpText: document.querySelector("#playerHpText"),
+        enemyHpText: document.querySelector("#enemyHpText"),
+        playerHpFill: document.querySelector("#playerHpFill"),
+        enemyHpFill: document.querySelector("#enemyHpFill"),
+        damagePop: document.querySelector("#damagePop"),
+        battleMessage: document.querySelector("#battleMessage"),
+        playerPowerText: document.querySelector("#playerPowerText"),
+        enemyPowerText: document.querySelector("#enemyPowerText"),
+        enemyName: document.querySelector("#enemyName"),
+        battleLog: document.querySelector("#battleLog"),
+        simulateBtn: document.querySelector("#simulateBtn"),
+        autoSeasonBtn: document.querySelector("#autoSeasonBtn"),
+        backToDraftBtn: document.querySelector("#backToDraftBtn"),
+        newGameBtn: document.querySelector("#newGameBtn"),
+        shareBtn: document.querySelector("#shareBtn"),
+        soloModeBtn: document.querySelector("#soloModeBtn"),
+        onlineModeBtn: document.querySelector("#onlineModeBtn"),
+        trainerNameInput: document.querySelector("#trainerNameInput"),
+        roomCodeInput: document.querySelector("#roomCodeInput"),
+        createRoomBtn: document.querySelector("#createRoomBtn"),
+        joinRoomBtn: document.querySelector("#joinRoomBtn"),
+        spectateRoomBtn: document.querySelector("#spectateRoomBtn"),
+        onlineHelp: document.querySelector("#onlineHelp"),
+        roomCodeBadge: document.querySelector("#roomCodeBadge"),
+        roomStatus: document.querySelector("#roomStatus"),
+        resultPanel: document.querySelector("#resultPanel"),
+        resultTitle: document.querySelector("#resultTitle"),
+        resultText: document.querySelector("#resultText"),
+      };
+
+      function titleCase(value) {
+        return value
+          .split("-")
+          .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+          .join(" ");
+      }
+
+      function buildPokemonFromRaw(id, name, types, rawStats) {
+        const stats = {
+          hp: rawStats[0],
+          attack: rawStats[1],
+          defense: rawStats[2],
+          specialAttack: rawStats[3],
+          specialDefense: rawStats[4],
+          speed: rawStats[5],
+        };
+        const total = Object.values(stats).reduce(
+          (sum, value) => sum + value,
+          0
+        );
+        return {
+          id,
+          name,
+          types,
+          stats,
+          total,
+          sprite: `${SPRITE_URL}${id}.png`,
+          art: `${ART_URL}${id}.png`,
+          moves: pickMoves(types, stats),
+        };
+      }
+
+      function pickMoves(types, stats) {
+        const moves = [];
+        types.forEach((type) => moves.push(...(moveBook[type] || [])));
+        if (stats.attack >= stats.specialAttack) {
+          moves.push(moveBook.Normal[0], moveBook.Normal[1]);
+        } else {
+          moves.push(moveBook.Normal[0], moveBook.Normal[2]);
+        }
+
+        const unique = [];
+        moves.forEach((move) => {
+          if (!unique.some((existing) => existing.name === move.name)) {
+            unique.push(move);
+          }
+        });
+
+        return unique
+          .sort((a, b) => b.power - a.power)
+          .slice(0, 4)
+          .map((move) => ({ ...move, type: getMoveType(move) }));
+      }
+
+      function getMoveType(move) {
+        return (
+          Object.keys(moveBook).find((type) =>
+            moveBook[type].some((entry) => entry.name === move.name)
+          ) || "Normal"
+        );
+      }
+
+      async function loadPokemon() {
+        try {
+          const loaded = [];
+          const ids = Array.from({ length: 151 }, (_, index) => index + 1);
+          const batchSize = 24;
+
+          for (let start = 0; start < ids.length; start += batchSize) {
+            const batch = ids.slice(start, start + batchSize);
+            const results = await Promise.all(batch.map(fetchPokemon));
+            loaded.push(...results);
+            el.loadProgress.style.width = `${Math.round(
+              (loaded.length / 151) * 100
+            )}%`;
+            el.loadingText.textContent = `Carregando Kanto: ${loaded.length}/151`;
+          }
+          state.pokedex = loaded.sort((a, b) => a.id - b.id);
+        } catch (error) {
+          state.pokedex = fallbackPokemon;
+          el.loadingText.textContent =
+            "Modo offline ativo com elenco reduzido.";
+        }
+
+        startNewGame();
+      }
+
+      async function fetchPokemon(id) {
+        const response = await fetch(`${POKEAPI}${id}`);
+        if (!response.ok) {
+          throw new Error("Falha ao carregar PokeAPI");
+        }
+        const data = await response.json();
+        const rawStats = [
+          getApiStat(data, "hp"),
+          getApiStat(data, "attack"),
+          getApiStat(data, "defense"),
+          getApiStat(data, "special-attack"),
+          getApiStat(data, "special-defense"),
+          getApiStat(data, "speed"),
+        ];
+
+        return buildPokemonFromRaw(
+          data.id,
+          titleCase(data.name),
+          gen1TypeOverrides[data.id] ||
+            data.types.map((entry) => titleCase(entry.type.name)),
+          rawStats
+        );
+      }
+
+      function getApiStat(data, statName) {
+        return data.stats.find((entry) => entry.stat.name === statName)
+          .base_stat;
+      }
+
+      function startNewGame() {
+        closeOnlineConnection();
+        state.mode = "solo";
+        resetRunState();
+        showScreen("draft");
+        rollDraft();
+        renderAll();
+      }
+
+      function resetRunState() {
+        state.playerTeam = [];
+        state.enemyTeam = [];
+        state.draftOptions = [];
+        state.wins = 0;
+        state.losses = 0;
+        state.match = 0;
+        state.rerolls = 2;
+        state.finished = false;
+        state.autoRunning = false;
+        state.battleAnimating = false;
+        el.resultPanel.classList.add("hidden");
+        el.battleLog.innerHTML = "";
+        el.shareBtn.disabled = true;
+        el.difficultySelect.disabled = false;
+      }
+
+      function showScreen(screen) {
+        el.loadingScreen.classList.toggle("active", screen === "loading");
+        el.onlineScreen.classList.toggle("active", screen === "online");
+        el.draftScreen.classList.toggle("active", screen === "draft");
+        el.battleScreen.classList.toggle("active", screen === "battle");
+      }
+
+      function rollDraft() {
+        const teamTypes = new Set(
+          state.playerTeam.flatMap((pokemon) => pokemon.types)
+        );
+        const pool = [...state.pokedex].sort(() => Math.random() - 0.5);
+        const options = [];
+
+        const addPick = (filter) => {
+          const pick = pool.find(
+            (pokemon) =>
+              !options.includes(pokemon) &&
+              !state.playerTeam.some(
+                (teamPokemon) => teamPokemon.id === pokemon.id
+              ) &&
+              filter(pokemon)
+          );
+          if (pick) {
+            options.push(pick);
+          }
+        };
+
+        addPick((pokemon) => pokemon.total >= 500);
+        addPick((pokemon) =>
+          pokemon.types.some((type) => !teamTypes.has(type))
+        );
+        addPick(
+          (pokemon) => pokemon.stats.speed >= 90 || pokemon.stats.hp >= 95
+        );
+        addPick(() => true);
+
+        while (options.length < 4) {
+          addPick(() => true);
+          if (options.length >= pool.length) break;
+        }
+
+        state.draftOptions = options.slice(0, 4);
+      }
+
+      function selectPokemon(pokemonId) {
+        const pokemon = state.draftOptions.find(
+          (option) => option.id === pokemonId
+        );
+        if (!pokemon || state.playerTeam.length >= MAX_TEAM) return;
+
+        state.playerTeam.push(pokemon);
+        if (state.playerTeam.length === MAX_TEAM) {
+          if (state.mode === "online") {
+            publishOnlineTeam();
+            showScreen("battle");
+            addLog(
+              "Time enviado para a sala. Aguardando o outro treinador.",
+              "info"
+            );
+          } else {
+            prepareNextBattle();
+            showScreen("battle");
+            addLog("Draft fechado. A temporada de Kanto vai comecar.", "info");
+          }
+        } else {
+          rollDraft();
+        }
+        renderAll();
+      }
+
+      function rerollDraft() {
+        if (state.rerolls <= 0 || state.playerTeam.length >= MAX_TEAM) return;
+        state.rerolls -= 1;
+        rollDraft();
+        renderDraft();
+        renderHud();
+      }
+
+      function renderAll() {
+        renderModeButtons();
+        renderHud();
+        renderDraft();
+        renderTeam();
+        renderBattle();
+        renderRoomStatus();
+      }
+
+      function renderModeButtons() {
+        el.soloModeBtn.classList.toggle("primary", state.mode === "solo");
+        el.soloModeBtn.classList.toggle("light", state.mode !== "solo");
+        el.onlineModeBtn.classList.toggle("primary", state.mode === "online");
+        el.onlineModeBtn.classList.toggle("light", state.mode !== "online");
+      }
+
+      function renderHud() {
+        if (state.mode === "online") {
+          el.recordText.textContent =
+            state.online.role === "spectator" ? "SPEC" : "PVP";
+          el.matchText.textContent = state.online.room
+            ? state.online.room.status.toUpperCase()
+            : "ONLINE";
+        } else {
+          el.recordText.textContent = `${state.wins}-${state.losses}`;
+          el.matchText.textContent = `${state.match}/${MAX_MATCHES}`;
+        }
+        el.draftText.textContent = `${state.playerTeam.length}/${MAX_TEAM}`;
+        el.bestText.textContent = localStorage.getItem("kanto38Best") || "0";
+        el.rerollBtn.textContent = `Reroll ${state.rerolls}`;
+        el.rerollBtn.disabled =
+          state.rerolls <= 0 ||
+          state.playerTeam.length >= MAX_TEAM ||
+          state.online.role === "spectator";
+      }
+
+      function renderDraft() {
+        el.draftTitle.textContent = `Escolha ${Math.min(
+          state.playerTeam.length + 1,
+          MAX_TEAM
+        )} de ${MAX_TEAM}`;
+        el.draftOptions.innerHTML = state.draftOptions
+          .map(renderPokemonCard)
+          .join("");
+        el.draftOptions.querySelectorAll("[data-pokemon]").forEach((card) => {
+          card.addEventListener("click", () =>
+            selectPokemon(Number(card.dataset.pokemon))
+          );
+        });
+      }
+
+      function renderPokemonCard(pokemon) {
+        return `
+          <article class="pokemon-card" data-pokemon="${pokemon.id}">
+            <div class="card-head">
+              <div>
+                <span class="dex-no">#${String(pokemon.id).padStart(
+                  3,
+                  "0"
+                )}</span>
+                <h3>${pokemon.name}</h3>
+              </div>
+              <span class="tier">${tierName(pokemon.total)}</span>
+            </div>
+            <div class="art">
+              <img src="${pokemon.art}" alt="${
+          pokemon.name
+        }" loading="lazy" onerror="this.src='${pokemon.sprite}'" />
+            </div>
+            <div class="types">${pokemon.types.map(renderType).join("")}</div>
+            <div class="stat-list">${renderStats(pokemon.stats)}</div>
+            <div class="moves">${pokemon.moves
+              .map((move) => `<span class="move">${move.name}</span>`)
+              .join("")}</div>
+          </article>
+        `;
+      }
+
+      function renderType(type) {
+        return `<span class="type ${type}">${typeLabels[type] || type}</span>`;
+      }
+
+      function renderStats(stats) {
+        return Object.entries(stats)
+          .map(([key, value]) => {
+            const width = Math.min(100, Math.round((value / 160) * 100));
+            return `<div class="stat-row"><span>${statLabels[key]}</span><i><b style="width:${width}%"></b></i><span>${value}</span></div>`;
+          })
+          .join("");
+      }
+
+      function tierName(total) {
+        if (total >= 620) return "Lendario";
+        if (total >= 540) return "Elite";
+        if (total >= 490) return "Forte";
+        if (total >= 410) return "Solido";
+        return "Aposta";
+      }
+
+      function renderTeam() {
+        const slots = [];
+        for (let index = 0; index < MAX_TEAM; index += 1) {
+          const pokemon = state.playerTeam[index];
+          if (!pokemon) {
+            slots.push(
+              `<div class="team-slot empty"><span></span><strong>Slot ${
+                index + 1
+              }</strong><span>aguardando escolha</span></div>`
+            );
+            continue;
+          }
+          slots.push(`
+            <div class="team-slot">
+              <img src="${pokemon.sprite}" alt="${pokemon.name}" />
+              <div>
+                <strong>${pokemon.name}</strong>
+                <span>${pokemon.types
+                  .map((type) => typeLabels[type] || type)
+                  .join(" / ")}</span>
+              </div>
+              <span class="team-score">${pokemon.total}</span>
+            </div>
+          `);
+        }
+        el.teamList.innerHTML = slots.join("");
+        el.teamPower.textContent = `${teamPower(state.playerTeam)} pontos`;
+        const coverage = [
+          ...new Set(state.playerTeam.flatMap((pokemon) => pokemon.types)),
+        ];
+        el.coverageList.innerHTML = coverage.length
+          ? coverage.map(renderType).join("")
+          : "";
+      }
+
+      function renderRoomStatus() {
+        const room = state.online.room;
+        el.roomCodeBadge.textContent = room ? room.code : "------";
+
+        if (!room) {
+          el.roomStatus.innerHTML = `
+            <div class="status-line"><strong>Status</strong><span>fora de sala</span></div>
+            <div class="status-line"><strong>Jogador 1</strong><span>aguardando</span></div>
+            <div class="status-line"><strong>Jogador 2</strong><span>aguardando</span></div>
+            <div class="status-line"><strong>Espectadores</strong><span>0</span></div>
+          `;
+          return;
+        }
+
+        const playerOne = room.players[0];
+        const playerTwo = room.players[1];
+        el.roomStatus.innerHTML = `
+          <div class="status-line"><strong>Status</strong><span>${roomStatusLabel(
+            room.status
+          )}</span></div>
+          <div class="status-line"><strong>Jogador 1</strong><span>${playerStatus(
+            playerOne
+          )}</span></div>
+          <div class="status-line"><strong>Jogador 2</strong><span>${playerStatus(
+            playerTwo
+          )}</span></div>
+          <div class="status-line"><strong>Espectadores</strong><span>${
+            room.spectatorCount
+          }</span></div>
+        `;
+      }
+
+      function playerStatus(player) {
+        if (!player) return "aguardando";
+        return `${player.name} ${player.ready ? "pronto" : "draftando"}`;
+      }
+
+      function roomStatusLabel(status) {
+        const labels = {
+          draft: "draft",
+          ready: "pronto para batalha",
+          finished: "batalha finalizada",
+        };
+        return labels[status] || status;
+      }
+
+      function renderBattle() {
+        el.playerLineup.innerHTML = renderMiniTeam(state.playerTeam);
+        el.enemyLineup.innerHTML = renderMiniTeam(state.enemyTeam);
+        el.playerPowerText.textContent = `${teamPower(state.playerTeam)} pts`;
+        el.enemyPowerText.textContent = state.enemyTeam.length
+          ? `${teamPower(state.enemyTeam)} pts`
+          : "";
+        el.enemyName.textContent =
+          state.mode === "online"
+            ? onlineEnemyTitle()
+            : state.enemyTeam.length
+            ? trainerNames[state.match] || `Treinador ${state.match + 1}`
+            : "Proximo rival";
+        el.simulateBtn.textContent =
+          state.mode === "online" ? "Iniciar duelo" : "Assistir batalha";
+        el.autoSeasonBtn.classList.toggle("hidden", state.mode === "online");
+        el.backToDraftBtn.textContent =
+          state.mode === "online" ? "Voltar ao online" : "Refazer draft";
+        el.simulateBtn.disabled =
+          state.mode === "online"
+            ? !canStartOnlineBattle()
+            : state.finished ||
+              state.playerTeam.length < MAX_TEAM ||
+              state.autoRunning ||
+              state.battleAnimating;
+        el.autoSeasonBtn.disabled =
+          state.finished ||
+          state.playerTeam.length < MAX_TEAM ||
+          state.autoRunning ||
+          state.battleAnimating;
+        if (!state.battleAnimating) {
+          renderBattlefieldPreview();
+        }
+      }
+
+      function onlineEnemyTitle() {
+        const room = state.online.room;
+        if (!room) return "Rival online";
+        const current = getCurrentOnlinePlayer();
+        const opponent = room.players.find(
+          (player) => player.id !== current?.id
+        );
+        return opponent ? opponent.name : "Aguardando rival";
+      }
+
+      function canStartOnlineBattle() {
+        const room = state.online.room;
+        return Boolean(
+          state.mode === "online" &&
+            !state.battleAnimating &&
+            state.online.role !== "spectator" &&
+            room?.status === "ready" &&
+            !room.battle &&
+            room.players.length === 2 &&
+            room.players.every((player) => player.ready)
+        );
+      }
+
+      function renderBattlefieldPreview() {
+        const player = state.playerTeam[0]
+          ? createFighter(state.playerTeam[0])
+          : null;
+        const enemy = state.enemyTeam[0]
+          ? createFighter(state.enemyTeam[0])
+          : null;
+        updateFighterView("player", player);
+        updateFighterView("enemy", enemy);
+        el.damagePop.textContent = "";
+        el.battleMessage.textContent =
+          state.playerTeam.length === MAX_TEAM
+            ? "Clique em Assistir batalha para ver o duelo Pokemon por Pokemon."
+            : "Feche o draft para entrar na arena.";
+      }
+
+      function updateFighterView(side, fighter) {
+        const isPlayer = side === "player";
+        const nameEl = isPlayer ? el.playerFighterName : el.enemyFighterName;
+        const typesEl = isPlayer ? el.playerFighterTypes : el.enemyFighterTypes;
+        const spriteEl = isPlayer
+          ? el.playerFighterSprite
+          : el.enemyFighterSprite;
+        const hpTextEl = isPlayer ? el.playerHpText : el.enemyHpText;
+        const hpFillEl = isPlayer ? el.playerHpFill : el.enemyHpFill;
+        const cardEl = isPlayer ? el.playerFighterCard : el.enemyFighterCard;
+
+        cardEl.classList.remove("attack", "hit", "fainted");
+
+        if (!fighter) {
+          nameEl.textContent = "Aguardando";
+          typesEl.innerHTML = "";
+          spriteEl.removeAttribute("src");
+          spriteEl.alt = "";
+          hpTextEl.textContent = "0/0";
+          setHpFill(hpFillEl, 0);
+          return;
+        }
+
+        const hp = Math.max(0, Math.round(fighter.hp));
+        nameEl.textContent = fighter.name;
+        typesEl.innerHTML = fighter.types.map(renderType).join("");
+        spriteEl.src = fighter.art || fighter.sprite;
+        spriteEl.alt = fighter.name;
+        hpTextEl.textContent = `${hp}/${fighter.maxHp}`;
+        setHpFill(hpFillEl, fighter.maxHp ? (hp / fighter.maxHp) * 100 : 0);
+
+        if (hp <= 0) {
+          cardEl.classList.add("fainted");
+        }
+      }
+
+      function setHpFill(fillEl, percent) {
+        const safePercent = Math.max(0, Math.min(100, percent));
+        fillEl.style.width = `${safePercent}%`;
+        fillEl.classList.toggle("warn", safePercent > 25 && safePercent <= 50);
+        fillEl.classList.toggle("danger", safePercent <= 25);
+      }
+
+      function flashFighter(side, className) {
+        const card =
+          side === "player" ? el.playerFighterCard : el.enemyFighterCard;
+        card.classList.remove(className);
+        void card.offsetWidth;
+        card.classList.add(className);
+        window.setTimeout(() => card.classList.remove(className), 260);
+      }
+
+      function renderMiniTeam(team) {
+        if (!team.length)
+          return `<div class="mini-mon"><strong>Aguardando</strong></div>`;
+        return team
+          .map(
+            (pokemon) => `
+              <div class="mini-mon">
+                <img src="${pokemon.sprite}" alt="${pokemon.name}" />
+                <strong>${pokemon.name}</strong>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function teamPower(team) {
+        if (!team.length) return 0;
+        const total = team.reduce((sum, pokemon) => sum + pokemon.total, 0);
+        const coverage =
+          new Set(team.flatMap((pokemon) => pokemon.types)).size * 18;
+        const speed = Math.round(
+          team.reduce((sum, pokemon) => sum + pokemon.stats.speed, 0) /
+            team.length
+        );
+        return total + coverage + speed;
+      }
+
+      function prepareNextBattle() {
+        const nextMatch = state.match + 1;
+        state.enemyTeam = generateEnemyTeam(nextMatch);
+        renderBattle();
+      }
+
+      function openOnlineHome() {
+        state.mode = "online";
+        resetRunState();
+        closeOnlineConnection();
+        state.online.room = null;
+        state.online.clientId = "";
+        state.online.role = "";
+        state.online.battlePlayedAt = 0;
+        showScreen("online");
+        renderAll();
+      }
+
+      async function createOnlineRoom() {
+        try {
+          const response = await apiRequest("/api/rooms", {
+            method: "POST",
+            body: { name: getTrainerName() },
+          });
+          enterOnlineRoom(response);
+          el.onlineHelp.textContent = `Sala criada. Compartilhe o codigo ${response.room.code}.`;
+        } catch (error) {
+          el.onlineHelp.textContent = error.message;
+        }
+      }
+
+      async function joinOnlineRoom(spectator) {
+        const code = el.roomCodeInput.value.trim().toUpperCase();
+        if (!code) {
+          el.onlineHelp.textContent = "Digite o codigo da sala.";
+          return;
+        }
+
+        try {
+          const response = await apiRequest(`/api/rooms/${code}/join`, {
+            method: "POST",
+            body: { name: getTrainerName(), spectator },
+          });
+          enterOnlineRoom(response);
+          el.onlineHelp.textContent = spectator
+            ? "Voce entrou como espectador."
+            : "Voce entrou como jogador.";
+        } catch (error) {
+          el.onlineHelp.textContent = error.message;
+        }
+      }
+
+      function enterOnlineRoom(response) {
+        state.mode = "online";
+        resetRunState();
+        state.online.clientId = response.clientId;
+        state.online.role = response.role;
+        state.online.room = response.room;
+        state.online.battlePlayedAt = 0;
+        el.roomCodeInput.value = response.room.code;
+        connectOnlineEvents(response.room.code);
+
+        if (response.role === "spectator") {
+          showScreen("battle");
+        } else {
+          rollDraft();
+          showScreen("draft");
+        }
+        applyOnlineRoom(response.room);
+        renderAll();
+      }
+
+      function connectOnlineEvents(code) {
+        closeOnlineConnection();
+        const source = new EventSource(`/api/rooms/${code}/events`);
+        state.online.eventSource = source;
+        source.onmessage = (event) => {
+          applyOnlineRoom(JSON.parse(event.data));
+        };
+        source.onerror = () => {
+          el.onlineHelp.textContent =
+            "Conexao da sala interrompida. Tente entrar novamente.";
+        };
+      }
+
+      function closeOnlineConnection() {
+        if (state.online.eventSource) {
+          state.online.eventSource.close();
+          state.online.eventSource = null;
+        }
+      }
+
+      function applyOnlineRoom(room) {
+        state.online.room = room;
+        const current = getCurrentOnlinePlayer();
+        const opponent = room.players.find(
+          (player) => player.id !== current?.id
+        );
+
+        if (state.online.role === "spectator") {
+          state.playerTeam = room.players[0]?.team || [];
+          state.enemyTeam = room.players[1]?.team || [];
+          showScreen("battle");
+        } else if (current?.team?.length === MAX_TEAM) {
+          state.playerTeam = current.team;
+          state.enemyTeam = opponent?.team || [];
+          showScreen("battle");
+        }
+
+        if (room.status === "ready" && !room.battle) {
+          el.battleMessage.textContent =
+            state.online.role === "spectator"
+              ? "Os dois times estao prontos. Aguardando um jogador iniciar."
+              : "Os dois times estao prontos. Inicie o duelo quando quiser.";
+        }
+
+        if (
+          room.battle &&
+          room.battle.createdAt !== state.online.battlePlayedAt
+        ) {
+          state.online.battlePlayedAt = room.battle.createdAt;
+          showScreen("battle");
+          playOnlineBattle(room);
+        }
+
+        renderAll();
+      }
+
+      function getCurrentOnlinePlayer() {
+        return state.online.room?.players.find(
+          (player) => player.id === state.online.clientId
+        );
+      }
+
+      async function publishOnlineTeam() {
+        if (!state.online.room || state.online.role === "spectator") return;
+        try {
+          await apiRequest(`/api/rooms/${state.online.room.code}/team`, {
+            method: "POST",
+            body: {
+              clientId: state.online.clientId,
+              team: state.playerTeam,
+            },
+          });
+        } catch (error) {
+          addLog(error.message, "bad");
+        }
+      }
+
+      async function startOnlineBattle() {
+        const room = state.online.room;
+        const current = getCurrentOnlinePlayer();
+        const opponent = room?.players.find(
+          (player) => player.id !== current?.id
+        );
+        if (!room || !current || !opponent || !canStartOnlineBattle())
+          return false;
+
+        const result = simulateTeamBattle(current.team, opponent.team);
+        const winnerRole = result.playerWon ? current.role : opponent.role;
+        const winnerName = result.playerWon ? current.name : opponent.name;
+
+        try {
+          await apiRequest(`/api/rooms/${room.code}/battle`, {
+            method: "POST",
+            body: {
+              clientId: state.online.clientId,
+              battle: {
+                winnerRole,
+                winnerName,
+                summary: `${winnerName} venceu o duelo online.`,
+                events: result.events,
+              },
+            },
+          });
+        } catch (error) {
+          addLog(error.message, "bad");
+        }
+        return true;
+      }
+
+      async function playOnlineBattle(room) {
+        if (!room.battle) return;
+        state.battleAnimating = true;
+        renderBattle();
+        await playBattleEvents(room.battle.events || [], "Sala online", 1);
+        state.battleAnimating = false;
+        state.finished = true;
+        el.shareBtn.disabled = false;
+        el.resultPanel.classList.remove("hidden");
+        el.resultTitle.textContent = "Duelo online finalizado";
+        el.resultText.textContent =
+          room.battle.summary || `${room.battle.winnerName} venceu.`;
+        addLog(room.battle.summary || "Batalha online finalizada.", "good");
+        renderAll();
+      }
+
+      async function apiRequest(path, options = {}) {
+        const response = await fetch(path, {
+          method: options.method || "GET",
+          headers: { "Content-Type": "application/json" },
+          body: options.body ? JSON.stringify(options.body) : undefined,
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Erro na sala online.");
+        }
+        return data;
+      }
+
+      function getTrainerName() {
+        return el.trainerNameInput.value.trim() || "Treinador";
+      }
+
+      function generateEnemyTeam(matchNumber) {
+        const difficulty = el.difficultySelect.value;
+        const pressure = matchNumber / MAX_MATCHES;
+        const hardBonus =
+          difficulty === "hard" ? 45 : difficulty === "chaos" ? 20 : 0;
+        const target = 340 + pressure * 215 + hardBonus;
+        const spread = difficulty === "chaos" ? 170 : 105;
+        const pool = state.pokedex.filter(
+          (pokemon) =>
+            pokemon.total >= target - spread && pokemon.total <= target + spread
+        );
+        const source = pool.length >= 6 ? pool : state.pokedex;
+        return [...source]
+          .sort(() => Math.random() - 0.5)
+          .sort(
+            (a, b) => Math.abs(a.total - target) - Math.abs(b.total - target)
+          )
+          .slice(0, MAX_TEAM);
+      }
+
+      async function simulateNextBattle(options = {}) {
+        const animate = options.animate !== false;
+        if (state.finished || state.playerTeam.length < MAX_TEAM) return false;
+        if (!state.enemyTeam.length) prepareNextBattle();
+
+        const battleNumber = state.match + 1;
+        const opponent =
+          trainerNames[state.match] || `Treinador ${battleNumber}`;
+        const result = simulateTeamBattle(state.playerTeam, state.enemyTeam);
+
+        if (animate) {
+          state.battleAnimating = true;
+          renderBattle();
+          await playBattleEvents(result.events, opponent, battleNumber);
+          state.battleAnimating = false;
+        }
+
+        state.match = battleNumber;
+
+        addLog(
+          `Batalha ${battleNumber}/38 contra ${opponent}: ${result.summary}`,
+          result.playerWon ? "good" : "bad"
+        );
+        result.highlights.forEach((line) => addLog(line, "info"));
+
+        if (result.playerWon) {
+          state.wins += 1;
+          saveBest();
+          if (state.wins === MAX_MATCHES) {
+            finishSeason(true);
+          } else {
+            prepareNextBattle();
+          }
+        } else {
+          state.losses += 1;
+          finishSeason(false);
+        }
+
+        renderAll();
+        return result.playerWon;
+      }
+
+      function simulateTeamBattle(playerTeam, enemyTeam) {
+        const player = playerTeam.map(createFighter);
+        const enemy = enemyTeam.map(createFighter);
+        let playerIndex = 0;
+        let enemyIndex = 0;
+        const highlights = [];
+        const events = [];
+        let lastPair = "";
+        let turns = 0;
+
+        while (
+          playerIndex < player.length &&
+          enemyIndex < enemy.length &&
+          turns < 160
+        ) {
+          turns += 1;
+          const left = player[playerIndex];
+          const right = enemy[enemyIndex];
+          const pairKey = `${left.id}-${right.id}`;
+          if (pairKey !== lastPair) {
+            lastPair = pairKey;
+            events.push({
+              kind: "matchup",
+              player: fighterSnapshot(left),
+              enemy: fighterSnapshot(right),
+              message: `${left.name} encara ${right.name}.`,
+            });
+          }
+          const firstIsPlayer =
+            getEffectiveSpeed(left) >= getEffectiveSpeed(right);
+
+          runAttack(
+            firstIsPlayer ? left : right,
+            firstIsPlayer ? right : left,
+            firstIsPlayer,
+            highlights,
+            events
+          );
+          if ((firstIsPlayer ? right : left).hp > 0) {
+            runAttack(
+              firstIsPlayer ? right : left,
+              firstIsPlayer ? left : right,
+              !firstIsPlayer,
+              highlights,
+              events
+            );
+          }
+
+          applyStatus(left, "player", events);
+          applyStatus(right, "enemy", events);
+
+          if (left.hp <= 0) playerIndex += 1;
+          if (right.hp <= 0) enemyIndex += 1;
+        }
+
+        const playerAlive = player
+          .slice(playerIndex)
+          .filter((pokemon) => pokemon.hp > 0).length;
+        const enemyAlive = enemy
+          .slice(enemyIndex)
+          .filter((pokemon) => pokemon.hp > 0).length;
+        const playerWon =
+          playerAlive > enemyAlive ||
+          (playerAlive === enemyAlive &&
+            remainingHp(player) >= remainingHp(enemy));
+
+        return {
+          playerWon,
+          events,
+          highlights: highlights.slice(-4),
+          summary: playerWon
+            ? `vitoria com ${Math.max(1, playerAlive)} Pokemon de pe.`
+            : `derrota para ${enemy[enemyIndex]?.name || "o ultimo rival"}.`,
+        };
+      }
+
+      function createFighter(pokemon) {
+        return {
+          ...pokemon,
+          hp: pokemon.stats.hp * 2 + 90,
+          maxHp: pokemon.stats.hp * 2 + 90,
+          status: "",
+        };
+      }
+
+      function fighterSnapshot(fighter) {
+        return {
+          id: fighter.id,
+          name: fighter.name,
+          types: [...fighter.types],
+          stats: { ...fighter.stats },
+          total: fighter.total,
+          sprite: fighter.sprite,
+          art: fighter.art,
+          moves: fighter.moves,
+          hp: Math.max(0, fighter.hp),
+          maxHp: fighter.maxHp,
+          status: fighter.status,
+        };
+      }
+
+      function getEffectiveSpeed(fighter) {
+        return fighter.status === "paralyze"
+          ? fighter.stats.speed * 0.45
+          : fighter.stats.speed;
+      }
+
+      function runAttack(attacker, defender, isPlayer, highlights, events) {
+        if (attacker.hp <= 0 || defender.hp <= 0) return;
+        if (attacker.status === "sleep" && Math.random() < 0.45) {
+          events.push({
+            kind: "skip",
+            side: isPlayer ? "player" : "enemy",
+            fighter: fighterSnapshot(attacker),
+            message: `${attacker.name} esta dormindo e perdeu o turno.`,
+          });
+          return;
+        }
+        if (attacker.status === "freeze" && Math.random() < 0.65) {
+          events.push({
+            kind: "skip",
+            side: isPlayer ? "player" : "enemy",
+            fighter: fighterSnapshot(attacker),
+            message: `${attacker.name} esta congelado e nao se moveu.`,
+          });
+          return;
+        }
+
+        const move = chooseBestMove(attacker, defender);
+        const multiplier = typeMultiplier(move.type, defender.types);
+        const attackStat =
+          move.category === "physical"
+            ? attacker.stats.attack
+            : attacker.stats.specialAttack;
+        const defenseStat =
+          move.category === "physical"
+            ? defender.stats.defense
+            : defender.stats.specialDefense;
+        const stab = attacker.types.includes(move.type) ? 1.5 : 1;
+        const crit = Math.random() < attacker.stats.speed / 720 ? 1.7 : 1;
+        const variance = Math.random() * 0.18 + 0.91;
+        const damage =
+          multiplier === 0
+            ? 0
+            : Math.max(
+                1,
+                Math.round(
+                  ((22 * move.power * attackStat) /
+                    Math.max(35, defenseStat) /
+                    50 +
+                    2) *
+                    stab *
+                    multiplier *
+                    crit *
+                    variance
+                )
+              );
+
+        defender.hp -= damage;
+        const statusApplied =
+          multiplier > 0 &&
+          defender.hp > 0 &&
+          move.effect &&
+          !defender.status &&
+          Math.random() < move.chance;
+
+        if (
+          highlights.length < 16 &&
+          (multiplier >= 2 || crit > 1 || defender.hp <= 0)
+        ) {
+          const side = isPlayer ? "Seu" : "Rival";
+          const note =
+            defender.hp <= 0
+              ? "nocauteou"
+              : multiplier >= 2
+              ? "acertou vantagem"
+              : "critico";
+          highlights.push(
+            `${side} ${attacker.name} usou ${move.name} e ${note} ${defender.name}.`
+          );
+        }
+
+        if (statusApplied) {
+          defender.status = move.effect;
+        }
+
+        events.push({
+          kind: "attack",
+          attackerSide: isPlayer ? "player" : "enemy",
+          defenderSide: isPlayer ? "enemy" : "player",
+          attacker: fighterSnapshot(attacker),
+          defender: fighterSnapshot(defender),
+          move,
+          damage,
+          multiplier,
+          crit: crit > 1,
+          statusApplied: statusApplied ? move.effect : "",
+          fainted: defender.hp <= 0,
+          message: attackMessage(
+            attacker,
+            defender,
+            move,
+            damage,
+            multiplier,
+            crit > 1,
+            statusApplied ? move.effect : ""
+          ),
+        });
+      }
+
+      function attackMessage(
+        attacker,
+        defender,
+        move,
+        damage,
+        multiplier,
+        crit,
+        status
+      ) {
+        const notes = [];
+        if (multiplier === 0) notes.push("nao teve efeito");
+        if (multiplier >= 2) notes.push("foi super efetivo");
+        if (multiplier > 0 && multiplier < 1) notes.push("foi resistido");
+        if (crit) notes.push("critico");
+        if (status) notes.push(statusLabel(status));
+        const detail = notes.length ? ` (${notes.join(", ")})` : "";
+        return `${attacker.name} usou ${move.name} e causou ${damage} de dano${detail}.`;
+      }
+
+      function statusLabel(status) {
+        const labels = {
+          burn: "queimadura",
+          poison: "veneno",
+          paralyze: "paralisia",
+          sleep: "sono",
+          freeze: "congelamento",
+          confuse: "confusao",
+        };
+        return labels[status] || status;
+      }
+
+      function chooseBestMove(attacker, defender) {
+        return attacker.moves
+          .map((move) => ({
+            move,
+            score:
+              move.power *
+              typeMultiplier(move.type, defender.types) *
+              (attacker.types.includes(move.type) ? 1.18 : 1),
+          }))
+          .sort((a, b) => b.score - a.score)[0].move;
+      }
+
+      function typeMultiplier(moveType, defenderTypes) {
+        return defenderTypes.reduce((multiplier, defenderType) => {
+          const chartValue = typeChart[moveType]
+            ? typeChart[moveType][defenderType]
+            : undefined;
+          return multiplier * (chartValue ?? 1);
+        }, 1);
+      }
+
+      function applyStatus(fighter, side, events) {
+        if (fighter.hp <= 0) return;
+        if (fighter.status === "burn" || fighter.status === "poison") {
+          const damage = Math.max(4, Math.round(fighter.maxHp * 0.055));
+          fighter.hp -= damage;
+          events.push({
+            kind: "statusDamage",
+            side,
+            fighter: fighterSnapshot(fighter),
+            damage,
+            fainted: fighter.hp <= 0,
+            message: `${
+              fighter.name
+            } sofreu ${damage} de dano por ${statusLabel(fighter.status)}.`,
+          });
+        }
+      }
+
+      function remainingHp(team) {
+        return team.reduce((sum, fighter) => sum + Math.max(0, fighter.hp), 0);
+      }
+
+      async function playBattleEvents(events, opponent, battleNumber) {
+        el.battleMessage.textContent = `Batalha ${battleNumber}/38 contra ${opponent}.`;
+        el.damagePop.textContent = "";
+        await wait(450);
+
+        for (const event of events) {
+          if (event.kind === "matchup") {
+            updateFighterView("player", event.player);
+            updateFighterView("enemy", event.enemy);
+            el.damagePop.textContent = "";
+            el.battleMessage.textContent = event.message;
+            await wait(520);
+          }
+
+          if (event.kind === "attack") {
+            el.battleMessage.textContent = `${event.attacker.name} usou ${event.move.name}.`;
+            el.damagePop.textContent = "";
+            flashFighter(event.attackerSide, "attack");
+            await wait(240);
+            updateFighterView(event.defenderSide, event.defender);
+            flashFighter(event.defenderSide, event.fainted ? "fainted" : "hit");
+            el.damagePop.textContent =
+              event.multiplier === 0 ? "Imune" : `-${event.damage}`;
+            el.battleMessage.textContent = event.message;
+            await wait(event.fainted ? 720 : 520);
+          }
+
+          if (event.kind === "skip") {
+            updateFighterView(event.side, event.fighter);
+            el.damagePop.textContent = "";
+            el.battleMessage.textContent = event.message;
+            await wait(420);
+          }
+
+          if (event.kind === "statusDamage") {
+            updateFighterView(event.side, event.fighter);
+            flashFighter(event.side, event.fainted ? "fainted" : "hit");
+            el.damagePop.textContent = `-${event.damage}`;
+            el.battleMessage.textContent = event.message;
+            await wait(event.fainted ? 620 : 420);
+          }
+        }
+      }
+
+      function wait(ms) {
+        return new Promise((resolve) => window.setTimeout(resolve, ms));
+      }
+
+      async function autoSeason() {
+        if (state.autoRunning) return;
+        state.autoRunning = true;
+        renderBattle();
+        while (!state.finished) {
+          const won = await simulateNextBattle({ animate: false });
+          if (!won) break;
+          await new Promise((resolve) => setTimeout(resolve, 170));
+        }
+        state.autoRunning = false;
+        renderBattle();
+      }
+
+      function finishSeason(perfect) {
+        state.finished = true;
+        el.shareBtn.disabled = false;
+        el.difficultySelect.disabled = false;
+        el.resultPanel.classList.remove("hidden");
+        el.resultTitle.textContent = perfect
+          ? "38-0 conquistado"
+          : "Temporada encerrada";
+        el.resultText.textContent = perfect
+          ? "Seu time entrou no Hall da Fama com campanha perfeita."
+          : `O sonho parou em ${state.wins} vitorias. Ajuste o draft e tente uma cobertura melhor.`;
+      }
+
+      function saveBest() {
+        const best = Number(localStorage.getItem("kanto38Best") || 0);
+        if (state.wins > best) {
+          localStorage.setItem("kanto38Best", String(state.wins));
+        }
+      }
+
+      function addLog(message, tone = "") {
+        const entry = document.createElement("div");
+        entry.className = `log-entry ${tone}`;
+        entry.textContent = message;
+        el.battleLog.prepend(entry);
+      }
+
+      async function shareResult() {
+        const team = state.playerTeam.map((pokemon) => pokemon.name).join(", ");
+        const text = `Kanto 38-0: fiz ${state.wins}-${state.losses} com ${team}.`;
+        try {
+          await navigator.clipboard.writeText(text);
+          addLog("Resultado copiado para a area de transferencia.", "good");
+        } catch (error) {
+          addLog(text, "info");
+        }
+      }
+
+      el.rerollBtn.addEventListener("click", rerollDraft);
+      el.simulateBtn.addEventListener("click", () => {
+        if (state.mode === "online") {
+          startOnlineBattle();
+        } else {
+          simulateNextBattle();
+        }
+      });
+      el.autoSeasonBtn.addEventListener("click", autoSeason);
+      el.backToDraftBtn.addEventListener("click", () => {
+        if (state.mode === "online") {
+          openOnlineHome();
+        } else {
+          startNewGame();
+        }
+      });
+      el.newGameBtn.addEventListener("click", startNewGame);
+      el.shareBtn.addEventListener("click", shareResult);
+      el.soloModeBtn.addEventListener("click", startNewGame);
+      el.onlineModeBtn.addEventListener("click", openOnlineHome);
+      el.createRoomBtn.addEventListener("click", createOnlineRoom);
+      el.joinRoomBtn.addEventListener("click", () => joinOnlineRoom(false));
+      el.spectateRoomBtn.addEventListener("click", () => joinOnlineRoom(true));
+      el.difficultySelect.addEventListener("change", () => {
+        if (
+          state.mode === "solo" &&
+          state.playerTeam.length === MAX_TEAM &&
+          !state.finished
+        )
+          prepareNextBattle();
+      });
+
+      loadPokemon();
+    </script>
+  </body>
+</html>
