@@ -41,7 +41,11 @@ async function handleApi(req, res, url) {
     const body = await readJson(req);
     const room = createRoom(body.name);
     broadcast(room);
-    sendJson(res, 201, { clientId: room.players[0].id, role: "player1", room: snapshot(room) });
+    sendJson(res, 201, {
+      clientId: room.players[0].id,
+      role: "player1",
+      room: snapshot(room),
+    });
     return;
   }
 
@@ -66,7 +70,11 @@ async function handleApi(req, res, url) {
       const body = await readJson(req);
       const joined = joinRoom(room, body.name, Boolean(body.spectator));
       broadcast(room);
-      sendJson(res, 200, { clientId: joined.id, role: joined.role, room: snapshot(room) });
+      sendJson(res, 200, {
+        clientId: joined.id,
+        role: joined.role,
+        room: snapshot(room),
+      });
       return;
     }
 
@@ -79,7 +87,11 @@ async function handleApi(req, res, url) {
       }
 
       player.team = sanitizeTeam(body.team);
-      room.status = room.players.length === 2 && room.players.every((entry) => entry.team?.length === 6) ? "ready" : "draft";
+      room.status =
+        room.players.length === 2 &&
+        room.players.every((entry) => entry.team?.length === 6)
+          ? "ready"
+          : "draft";
       room.battle = null;
       touch(room);
       broadcast(room);
@@ -91,17 +103,26 @@ async function handleApi(req, res, url) {
       const body = await readJson(req);
       const player = room.players.find((entry) => entry.id === body.clientId);
       if (!player) {
-        sendJson(res, 403, { error: "Apenas jogadores podem iniciar batalha." });
+        sendJson(res, 403, {
+          error: "Apenas jogadores podem iniciar batalha.",
+        });
         return;
       }
 
-      if (room.players.length < 2 || !room.players.every((entry) => entry.team?.length === 6)) {
-        sendJson(res, 409, { error: "A batalha precisa de dois times completos." });
+      if (
+        room.players.length < 2 ||
+        !room.players.every((entry) => entry.team?.length === 6)
+      ) {
+        sendJson(res, 409, {
+          error: "A batalha precisa de dois times completos.",
+        });
         return;
       }
 
       if (room.battle) {
-        sendJson(res, 409, { error: "Esta sala ja tem uma batalha finalizada." });
+        sendJson(res, 409, {
+          error: "Esta sala ja tem uma batalha finalizada.",
+        });
         return;
       }
 
@@ -126,7 +147,14 @@ function createRoom(name) {
   const room = {
     code,
     status: "draft",
-    players: [{ id: token(), name: cleanName(name) || "Treinador 1", role: "player1", team: null }],
+    players: [
+      {
+        id: token(),
+        name: cleanName(name) || "Treinador 1",
+        role: "player1",
+        team: null,
+      },
+    ],
     spectators: [],
     battle: null,
     clients: new Set(),
@@ -141,7 +169,9 @@ function joinRoom(room, name, spectator) {
   const shouldSpectate = spectator || room.players.length >= 2;
   const entry = {
     id: token(),
-    name: cleanName(name) || (shouldSpectate ? "Espectador" : `Treinador ${room.players.length + 1}`),
+    name:
+      cleanName(name) ||
+      (shouldSpectate ? "Espectador" : `Treinador ${room.players.length + 1}`),
     role: shouldSpectate ? "spectator" : `player${room.players.length + 1}`,
   };
 
@@ -211,7 +241,9 @@ function sanitizeTeam(team) {
   return team.slice(0, 6).map((pokemon) => ({
     id: Number(pokemon.id),
     name: String(pokemon.name || "").slice(0, 40),
-    types: Array.isArray(pokemon.types) ? pokemon.types.slice(0, 2).map(String) : [],
+    types: Array.isArray(pokemon.types)
+      ? pokemon.types.slice(0, 2).map(String)
+      : [],
     stats: {
       hp: Number(pokemon.stats?.hp || 1),
       attack: Number(pokemon.stats?.attack || 1),
@@ -238,7 +270,9 @@ function sanitizeBattle(battle) {
 }
 
 function cleanName(name) {
-  return String(name || "").trim().slice(0, 24);
+  return String(name || "")
+    .trim()
+    .slice(0, 24);
 }
 
 function token() {
@@ -265,7 +299,8 @@ function serveStatic(pathname, res) {
     }
 
     res.writeHead(200, {
-      "Content-Type": mimeTypes[path.extname(filePath)] || "application/octet-stream",
+      "Content-Type":
+        mimeTypes[path.extname(filePath)] || "application/octet-stream",
     });
     res.end(content);
   });
